@@ -6,14 +6,20 @@
 <title>Mensagem do Futuro</title>
 
 <style>
-body{
+*{
     margin:0;
-    background:white;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#ffffff;
     display:flex;
     justify-content:center;
     align-items:center;
     min-height:100vh;
 }
+
 img{
     width:100%;
     max-width:900px;
@@ -25,7 +31,14 @@ img{
 </head>
 <body>
 
-<img src="lays.jpg" alt="Mensagem do Futuro">
+<img id="carta" src="" alt="Mensagem do Futuro">
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const img = params.get("img") || "lays.jpg";
+
+document.getElementById("carta").src = img;
+</script>
 
 </body>
 </html>
